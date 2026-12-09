@@ -1,49 +1,23 @@
 # Lab AWS: Amazon EC2 (Servidor Web, Monitoramento, Resize e Termination Protection)
 
-Laboratório prático de **Amazon EC2** realizado de forma manual no Console da AWS e reproduzido como **Infraestrutura como Código com Terraform**.
+Este laboratório apresenta uma visão geral básica de como executar, redimensionar, gerenciar e monitorar uma instância do Amazon EC2.
 
-Neste lab, uma instância EC2 é iniciada com um servidor web Apache instalado automaticamente via *User Data*, protegida contra encerramento acidental, monitorada, liberada para acesso HTTP por meio de um Security Group e redimensionada (tipo de instância e volume EBS).
+O Amazon Elastic Compute Cloud (Amazon EC2) é um serviço da web que fornece capacidade computacional redimensionável na nuvem. Ele foi projetado para facilitar a computação em nuvem na escala da web para os desenvolvedores.
 
-## Serviços e conceitos utilizados
+## Objetivos do Laboratório
 
-| Serviço / Conceito | Uso no lab |
-|---|---|
-| Amazon EC2 | Servidor virtual que hospeda o site |
-| AMI (Amazon Linux 2023) | Imagem usada para criar a instância |
-| Tipo de instância (`t3.micro` → `t3.small`) | Define CPU e memória |
-| Amazon VPC | Rede virtual isolada (Lab VPC) |
-| Security Group | Firewall virtual da instância |
-| Amazon EBS | Disco virtual (volume raiz de 8 GiB → 10 GiB) |
-| User Data | Script executado no primeiro boot da instância |
-| Amazon CloudWatch | Métricas e monitoramento |
-| Termination Protection | Evita o encerramento acidental da instância |
-
-## Arquitetura
-
-```
-Internet
-   │
-   ▼
-Internet Gateway ── Route Table (0.0.0.0/0)
-   │
-   ▼
-┌─────────────── Lab VPC (10.0.0.0/16) ────────────────┐
-│  Subnet pública (10.0.1.0/24)                        │
-│  ┌────────────────────────────────────────────────┐  │
-│  │ EC2 "Web Server"  (Amazon Linux 2023)          │  │
-│  │  • t3.micro, volume gp3 de 8 GiB               │  │
-│  │  • Apache (httpd) via User Data                │  │
-│  │  • Termination protection habilitada           │  │
-│  │  • Security Group: HTTP/80 de entrada          │  │
-│  └────────────────────────────────────────────────┘  │
-└──────────────────────────────────────────────────────┘
-```
+* Iniciar um servidor web com proteção contra encerramento ativada
+* Monitorar sua instância do EC2
+* Modificar o grupo de segurança que seu servidor web está usando para permitir acesso HTTP
+* Redimensionar sua instância do Amazon EC2 de acordo com a necessidade
+* Testar a proteção contra encerramento
+* Terminar a instância do EC2
 
 # Lab Amazon EC2: o que eu aprendi
 
 Neste laboratório da AWS eu executei, monitorei, redimensionei e encerrei uma instância Amazon EC2 com um servidor web Apache. Aqui eu documento o que aprendi e reproduzo a mesma arquitetura em Terraform (infraestrutura como código).
 
-## Passo a passo do laboratório
+## Passo a Passo da Implementação 
 
 ## O que eu aprendi
 
