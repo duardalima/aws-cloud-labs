@@ -19,7 +19,7 @@ Neste laboratório da AWS eu executei, monitorei, redimensionei e encerrei uma i
 
 ## Passo a Passo da Implementação 
 
-## O que eu aprendi
+### O que eu aprendi
 
 ### 1. Como iniciar uma instância EC2
 - **AMI (Amazon Machine Image):** é o modelo da instância. Inclui o volume raiz (sistema operacional e aplicações), as permissões de uso e o mapeamento dos volumes. Usei o Amazon Linux 2023.
